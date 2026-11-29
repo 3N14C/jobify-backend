@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { UsersPort } from '../ports/users.port.js';
-import { ICreateUserCommand } from '../commands/create-user.command.js';
 import { UserAlreadyExistsError } from '../../domain/errors/user.errors.js';
 import { PasswordHasherPort } from '../ports/password-hasher.port.js';
 import { TUserOutput, UserOutputMapper } from '../outputs/user.output.js';
+import { CreateUserCommand } from '../commands/create-user.command.js';
 
 @Injectable()
 export class CreateUserUseCase {
@@ -12,7 +12,7 @@ export class CreateUserUseCase {
     private readonly passwordHasherPort: PasswordHasherPort,
   ) {}
 
-  async execute(command: ICreateUserCommand): Promise<TUserOutput> {
+  async execute(command: CreateUserCommand): Promise<TUserOutput> {
     const existingUser = await this.usersPort.findByEmail(command.email);
 
     if (existingUser) throw new UserAlreadyExistsError();

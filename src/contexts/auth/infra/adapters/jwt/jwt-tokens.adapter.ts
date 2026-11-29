@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { TokensPort } from '../../../application/ports/tokens.port.js';
 import { JwtService } from '@nestjs/jwt';
-import { ITokenPayload, ITokens } from '../../../application/outputs/tokens.output.js';
+import { ITokenPair, ITokenPayload } from '../../../application/outputs/tokens.output.js';
 import { AppConfigService } from '../../../../../shared/infra/config/app-config.service.js';
 
 export type TTokenKind = 'access' | 'refresh';
@@ -13,7 +13,7 @@ export class JwtTokensAdapter implements TokensPort {
     private readonly config: AppConfigService,
   ) {}
 
-  async generateTokens(payload: ITokenPayload): Promise<ITokens> {
+  async generateTokens(payload: ITokenPayload): Promise<ITokenPair> {
     const [accessToken, refreshToken] = await Promise.all([
       this.generateToken(payload, 'access'),
       this.generateToken(payload, 'refresh'),

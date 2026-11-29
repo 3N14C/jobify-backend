@@ -1,17 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { UsersPort } from '../../../application/ports/users.port.js';
 import { PrismaService } from '../../../../../shared/infra/prisma/prisma.service.js';
-import type { TUser } from '../../../domain/entities/user.entity.js';
+import type { UserEntity } from '../../../domain/entities/user.entity.js';
 
 @Injectable()
 export class PrismaUsersAdapter implements UsersPort {
   constructor(private readonly prisma: PrismaService) {}
 
-  findAll(): Promise<TUser[]> {
+  findAll(): Promise<UserEntity[]> {
     return this.prisma.user.findMany();
   }
 
-  findById(id: string): Promise<TUser | null> {
+  findById(id: string): Promise<UserEntity | null> {
     return this.prisma.user.findUnique({
       where: {
         id,
@@ -19,7 +19,7 @@ export class PrismaUsersAdapter implements UsersPort {
     });
   }
 
-  findByEmail(email: string): Promise<TUser | null> {
+  findByEmail(email: string): Promise<UserEntity | null> {
     return this.prisma.user.findUnique({
       where: {
         email,
@@ -27,7 +27,7 @@ export class PrismaUsersAdapter implements UsersPort {
     });
   }
 
-  create(user: Omit<TUser, 'id' | 'updatedAt' | 'createdAt'>): Promise<TUser> {
+  create(user: Omit<UserEntity, 'id' | 'updatedAt' | 'createdAt'>): Promise<UserEntity> {
     return this.prisma.user.create({
       data: user,
     });

@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
-import type { TUser } from '../src/contexts/users/domain/entities/user.entity.js';
+import type { UserEntity } from '../src/contexts/users/domain/entities/user.entity.js';
 import { UsersPort } from '../src/contexts/users/application/ports/users.port.js';
 import { userResponseSchema } from '../src/contexts/users/presentation/http/schemas/response/user-response.schema.js';
 import { PrismaService } from '../src/shared/infra/prisma/prisma.service.js';
@@ -14,7 +14,7 @@ describe('Users HTTP API and OpenAPI', () => {
   let app: NestExpressApplication;
   const findAll = vi.fn<UsersPort['findAll']>();
   const findById = vi.fn<UsersPort['findById']>();
-  const user: TUser = {
+  const user: UserEntity = {
     id: 'tz4a98xxat96iws9zmbrgj3a',
     name: 'Test User',
     email: 'test@example.com',

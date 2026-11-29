@@ -1,8 +1,8 @@
-import type { TUser } from '../../domain/entities/user.entity.js';
+import type { UserEntity } from '../../domain/entities/user.entity.js';
 
 export abstract class UsersPort {
-  abstract findAll(): Promise<TUser[]>;
-  abstract findById(id: string): Promise<TUser | null>;
-  abstract findByEmail(email: string): Promise<TUser | null>;
-  abstract create(user: Pick<TUser, 'name' | 'email' | 'hashedPassword'>): Promise<TUser>;
+  abstract findAll(): Promise<UserEntity[]>;
+  abstract findById(id: string): Promise<UserEntity | null>;
+  abstract findByEmail(email: string): Promise<UserEntity | null>;
+  abstract create(user: Pick<UserEntity, 'name' | 'email' | 'hashedPassword'>): Promise<UserEntity>;
 }

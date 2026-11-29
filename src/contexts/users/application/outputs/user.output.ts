@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TUser } from '../../domain/entities/user.entity.js';
+import { UserEntity } from '../../domain/entities/user.entity.js';
 
 export const userOutputSchema = z.object({
   id: z.cuid2(),
@@ -11,7 +11,7 @@ export const userOutputSchema = z.object({
 export type TUserOutput = z.infer<typeof userOutputSchema>;
 
 export class UserOutputMapper {
-  static fromDomain(user: TUser): TUserOutput {
+  static fromDomain(user: UserEntity): TUserOutput {
     return {
       id: user.id,
       name: user.name,

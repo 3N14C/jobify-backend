@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AppConfigService } from '../../../../../shared/infra/config/app-config.service.js';
-import { ITokens } from '../../../application/outputs/tokens.output.js';
+import { ITokenPair } from '../../../application/outputs/tokens.output.js';
 import { CookieOptions, type Response } from 'express';
 
 export type TCookieTokenName = 'accessToken' | 'refreshToken';
@@ -9,7 +9,7 @@ export type TCookieTokenName = 'accessToken' | 'refreshToken';
 export class CookiesService {
   constructor(private readonly config: AppConfigService) {}
 
-  saveTokens(res: Response, tokens: ITokens): void {
+  saveTokens(res: Response, tokens: ITokenPair): void {
     this.saveToken(res, tokens.accessToken, 'accessToken');
     this.saveToken(res, tokens.refreshToken, 'refreshToken');
   }

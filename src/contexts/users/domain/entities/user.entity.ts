@@ -9,4 +9,4 @@ export const userEntitySchema = z.object({
   updatedAt: z.date(),
 });
 
-export type TUser = z.infer<typeof userEntitySchema>;
+export type UserEntity = z.infer<typeof userEntitySchema>;

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const authResponseSchema = z
   .object({
-    id: z.cuid2(),
+    message: z.string(),
   })
   .meta({
     id: 'AuthResponse',
