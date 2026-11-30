@@ -1,8 +1,6 @@
 import { z } from 'zod';
+import { signInCommandSchema } from '../../../../application/commands/sign-in.command.js';
 
-export const signInRequestSchema = z.object({
-  email: z.email({ error: 'Некорректно введен адрес электронной почты' }).toLowerCase().trim(),
-  password: z.string().min(6, { error: 'Пароль должен содержать не менее 6 символов' }).trim(),
-});
+export const signInRequestSchema = signInCommandSchema;
 
 export type TSignInRequest = z.infer<typeof signInRequestSchema>;

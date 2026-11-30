@@ -3,7 +3,8 @@ import { UsersPort } from '../ports/users.port.js';
 import { UserAlreadyExistsError } from '../../domain/errors/user.errors.js';
 import { PasswordHasherPort } from '../ports/password-hasher.port.js';
 import { TUserOutput, UserOutputMapper } from '../outputs/user.output.js';
-import { CreateUserCommand } from '../commands/create-user.command.js';
+import { CreateUserCommand, createUserCommandSchema } from '../commands/create-user.command.js';
+import { validateCommand } from '../../../../shared/application/validation/validate-command.js';
 
 @Injectable()
 export class CreateUserUseCase {
@@ -12,7 +13,9 @@ export class CreateUserUseCase {
     private readonly passwordHasherPort: PasswordHasherPort,
   ) {}
 
-  async execute(command: CreateUserCommand): Promise<TUserOutput> {
+  async execute(input: CreateUserCommand): Promise<TUserOutput> {
+    const command = validateCommand(createUserCommandSchema, input);
+
     const existingUser = await this.usersPort.findByEmail(command.email);
 
     if (existingUser) throw new UserAlreadyExistsError();

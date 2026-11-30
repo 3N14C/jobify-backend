@@ -1,9 +1,10 @@
 import { z } from 'zod';
+import { userEmailInputSchema, userNameInputSchema, userPasswordInputSchema } from '../../api/user-input.schemas.js';
 
 export const createUserCommandSchema = z.object({
-  name: z.string().max(255).nonempty({ error: 'Имя не может быть пустым' }),
-  email: z.email({ error: 'Некорректно введен адрес электронной почты' }).trim(),
-  password: z.string().min(6, { error: 'Пароль должен содержать не менее 6 символов' }),
+  name: userNameInputSchema,
+  email: userEmailInputSchema,
+  password: userPasswordInputSchema,
 });
 
 export type CreateUserCommand = z.infer<typeof createUserCommandSchema>;

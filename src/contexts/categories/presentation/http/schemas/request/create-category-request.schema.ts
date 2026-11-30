@@ -1,11 +1,6 @@
 import { z } from 'zod';
+import { createCategoryCommandSchema } from '../../../../application/commands/create-category.command.js';
 
-export const createCategoryRequestSchema = z.object({
-  name: z
-    .string()
-    .nonempty({ error: 'Имя категории не может быть пустым' })
-    .max(255, { error: 'Максимальная длина имени не может превышать 255 символов' }),
-  logoUrl: z.url({ error: 'Некорректная ссылка на лого' }),
-});
+export const createCategoryRequestSchema = createCategoryCommandSchema;
 
 export type CreateCategoryRequest = z.infer<typeof createCategoryRequestSchema>;

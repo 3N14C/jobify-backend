@@ -105,6 +105,29 @@ a client in the frontend project, set Orval's `input.target` to
 choose the client appropriate for that frontend. No frontend generator is
 installed in this backend project.
 
+## Input validation
+
+Each write/sign-in use case owns a Zod command schema in its context's
+`application/commands/`. HTTP request schemas reuse that schema instead of
+redeclaring field rules. If an HTTP contract differs, compose its transport
+schema and explicitly map the request to a command.
+
+The HTTP `StandardSchemaValidationPipe` validates request data, and each use case
+calls `validateCommand` before accessing its ports. Direct facade calls and
+future non-HTTP entry points therefore enforce the same rules. Both checks use
+the parsed result; transformations must be safe to repeat. Names are trimmed
+before checking length, emails are trimmed and lowercased, and passwords are
+preserved exactly as supplied.
+
+Shared user input policies are exposed from `contexts/users/api/` and composed
+into separate users/auth commands. Auth does not import private users commands.
+Uniqueness and other state-dependent business rules remain in use cases and
+database constraints.
+
+`validateCommand` throws the framework-independent `InvalidCommandError` with
+field paths and messages, without input values. An HTTP exception filter maps
+it to `400 Bad Request`, using the same response shape as the request pipe.
+
 ## Run tests
 
 ```bash

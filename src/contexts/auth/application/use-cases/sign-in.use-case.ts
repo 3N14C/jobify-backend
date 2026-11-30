@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { AuthUsersPort } from '../ports/auth-users.port.js';
 import { ITokenPair } from '../outputs/tokens.output.js';
-import { ISignInCommand } from '../commands/sign-in.command.js';
+import { ISignInCommand, signInCommandSchema } from '../commands/sign-in.command.js';
 import { TokensPort } from '../ports/tokens.port.js';
 import { AuthInvalidCredentials } from '../../domain/errors/auth.errors.js';
 import { PasswordVerifierPort } from '../ports/password-verifier.port.js';
+import { validateCommand } from '../../../../shared/application/validation/validate-command.js';
 
 @Injectable()
 export class SignInUseCase {
@@ -14,7 +15,9 @@ export class SignInUseCase {
     private readonly passwordVerifierPort: PasswordVerifierPort,
   ) {}
 
-  async execute(command: ISignInCommand): Promise<ITokenPair> {
+  async execute(input: ISignInCommand): Promise<ITokenPair> {
+    const command = validateCommand(signInCommandSchema, input);
+
     const user = await this.authUsersPort.findCredentialsByEmail(command.email);
 
     if (!user) throw new AuthInvalidCredentials();
