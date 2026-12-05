@@ -2,7 +2,7 @@ import { Body, Controller, Get, Post } from '@nestjs/common';
 import { FindAllCategoriesUseCase } from '../../../application/use-cases/find-all-categories.use-case.js';
 import { CreateCategoryUseCase } from '../../../application/use-cases/create-category.use-case.js';
 import { CategoryOutput } from '../../../application/outputs/category.output.js';
-import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import {
   type CreateCategoryRequest,
   createCategoryRequestSchema,
@@ -21,7 +21,7 @@ export class CategoriesController {
     operationId: 'createCategory',
     summary: 'Создание категории',
   })
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     description: 'Ответ при успешном создании новой категории',
     standardSchema: categoryResponseSchema,
   })

@@ -1,0 +1,23 @@
+model Post {
+  id String @id @default(cuid(2))
+
+  tags        PostTag[]
+  title       String    @unique
+  description String
+  posterUrl   String    @map("poster_url")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("posts")
+}
+
+enum PostTag {
+  CAREER
+  SKILLS
+  FREELANCING
+  JOB_MARKET
+  RESUME_INTERVIEW
+
+  @@map("post_tags")
+}
